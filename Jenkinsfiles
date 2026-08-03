@@ -14,6 +14,12 @@ pipeline {
             }
         }
 
+        stage('Gitleaks Scan') {
+            steps {
+                sh 'gitleaks detect --source . --verbose'
+            }
+        }
+
         stage('Build') {
             steps {
                 sh 'mvn clean package'
@@ -25,17 +31,15 @@ pipeline {
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
-
     }
 
     post {
-
         success {
-            echo 'Build Successful!'
+            echo 'Pipeline completed successfully.'
         }
 
         failure {
-            echo 'Build Failed!'
+            echo 'Pipeline failed.'
         }
     }
 }
